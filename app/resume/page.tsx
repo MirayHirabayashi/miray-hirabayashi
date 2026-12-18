@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { education, experience, projects, site, skills } from "@/lib/site";
+import { education, experience, resumeProjects, site, skills } from "@/lib/site";
 import { PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -51,8 +51,6 @@ function Entry({
 }
 
 export default function ResumePage() {
-  const showcase = projects.filter((p) => p.showcase);
-
   return (
     <>
       <PageHero
@@ -88,12 +86,12 @@ export default function ResumePage() {
         </SpecRow>
 
         <SpecRow label="Projects">
-          {showcase.map((p) => (
+          {resumeProjects.map((p) => (
             <Entry
               key={p.slug}
               title={p.title}
               meta={p.tech.join(" · ")}
-              points={[p.description]}
+              points={p.resumePoints ?? [p.description]}
             />
           ))}
         </SpecRow>

@@ -63,6 +63,8 @@ export type Project = {
   gradient?: string;
   /** Projects with `showcase` appear on the Projects page, in array order. */
   showcase?: boolean;
+  /** Bullet points shown for this project on the Résumé page (see `resumeProjects`). */
+  resumePoints?: string[];
 };
 
 export const projects: Project[] = [
@@ -80,6 +82,10 @@ export const projects: Project[] = [
     github: "https://github.com/MirayHirabayashi/globebase",
     demo: "https://globebase.vercel.app/",
     featured: true,
+    resumePoints: [
+      "Built a full-stack interactive 3D travel tracker rendering 250+ geographic entities with Next.js, React, TypeScript, and Three.js.",
+      "Developed REST APIs with Zod validation and Prisma/PostgreSQL persistence, enabling users to save and synchronize travel data across devices.",
+    ],
   },
   {
     slug: "iowa-after-class",
@@ -105,9 +111,12 @@ export const projects: Project[] = [
     summary: "Mobile app for employee and project management.",
     description:
       "An employee and project management app for small businesses. I built the Android UI and app logic in Java, integrating REST APIs, WebSockets, and full CRUD.",
-    tech: ["Java", "Android Studio", "Gradle", "REST APIs", "WebSockets"],
+    tech: ["Java", "MySQL", "Android Studio", "Gradle", "REST APIs", "WebSockets"],
     github: "https://github.com/achen2304/WorkSync",
     featured: false,
+    resumePoints: [
+      "Developed an Android employee and project management application in Java, integrating REST APIs, WebSockets, and MySQL for task and workflow management.",
+    ],
   },
   {
     slug: "nextclose",
@@ -122,6 +131,10 @@ export const projects: Project[] = [
     tech: ["Python", "FastAPI", "scikit-learn", "Docker", "Google Cloud Platform", "Next.js", "TypeScript", "PostgreSQL", "React", "Tailwind CSS"],
     github: "https://github.com/MirayHirabayashi/nextclose",
     demo: "https://nextclose.vercel.app/",
+    resumePoints: [
+      "Built a full-stack ML web application using a Random Forest classifier trained on 35+ years of market data, with a FastAPI backend and Next.js frontend.",
+      "Containerized and deployed the ML backend to Google Cloud Run using Docker, with PostgreSQL caching to reduce repeat prediction latency from ~50 seconds to near-instant retrieval.",
+    ],
   },
   {
     slug: "stock-price-predictor",
@@ -144,6 +157,11 @@ export const projects: Project[] = [
     featured: false,
   },
 ];
+
+/** Projects listed on the Résumé page, in résumé order. */
+export const resumeProjects = ["nextclose", "globebase", "worksync"]
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is Project => p !== undefined);
 
 export const skills: { group: string; items: string[] }[] = [
   {
@@ -184,20 +202,21 @@ export const education = [
 
 export const experience = [
   {
+    role: "Undergraduate Research Assistant",
+    company: "TrAC — Translational AI Center",
+    period: "Nov 2026 – Present",
+    points: [
+      "Develop and maintain a RAG-powered AI Teaching Assistant integrated with Canvas LMS using FastAPI, PostgreSQL/pgvector, React and Docker.",
+      "Resolve content visibility inconsistencies across Canvas API and course imports, ensuring AI retrieval respects student access permissions.",
+      "Improve document extraction test coverage from 84% to 94–99%, establish a 90% CI coverage threshold, and expand regression testing across approximately 3,550 backend tests.",
+    ],
+  },
+  {
     role: "Undergraduate Teaching Assistant",
     company: "Iowa State University — Department of Electrical and Computer Engineering",
     period: "Sep 2026 – Present",
     points: [
       "Support 20+ students with C programming and Linux-based lab exercises, troubleshooting code and explaining operating system concepts including processes, threads, scheduling, and memory management.",
-      "Grade assignments and lab reports, reviewing students' C programs and Makefiles while evaluating their understanding of operating system concepts and providing constructive feedback.",
-    ],
-  },
-  {
-    role: "Student Assistant",
-    company: "Iowa State University — Language Studies Resource Center",
-    period: "Dec 2024 – Present",
-    points: [
-      "Troubleshoot hardware and software issues for students and faculty, supporting classroom technology, displays, projectors, printing/scanning systems, and related equipment.",
     ],
   },
   {
