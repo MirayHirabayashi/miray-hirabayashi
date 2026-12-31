@@ -1,3 +1,5 @@
+import { LockIcon } from "@/components/icons";
+
 /**
  * Decorative illustrations for the home page tiles. All are pure SVG or
  * markup (no image assets) and scale with their container.
@@ -336,32 +338,64 @@ export function TerminalIllustration({ className = "" }: { className?: string })
   );
 }
 
-/* ----------------------------------------------------------- CPRE 3080 TA */
+/* ------------------------------------------------------------------- TrAC */
 
-const lanes: { name: string; color: string; bursts: [start: number, width: number][] }[] = [
-  { name: "Thread 0", color: "#0a84ff", bursts: [[0, 120], [200, 90], [400, 140]] },
-  { name: "Thread 1", color: "#bf5af2", bursts: [[110, 100], [300, 110]] },
-  { name: "Thread 2", color: "#ff9f0a", bursts: [[60, 60], [220, 70], [430, 90]] },
-  { name: "Thread 3", color: "#30d158", bursts: [[140, 140], [350, 70]] },
+const sources: { name: string; detail: string; cite?: { n: number; card: string; badge: string } }[] = [
+  { name: "Syllabus", detail: "Course file", cite: { n: 1, card: "border-[#0a84ff]/70", badge: "bg-[#0a84ff]/30" } },
+  { name: "Week 8 slides", detail: "Module", cite: { n: 2, card: "border-[#bf5af2]/70", badge: "bg-[#bf5af2]/30" } },
+  { name: "Exam key", detail: "Hidden from students" },
 ];
 
-export function SchedulerIllustration({ className = "" }: { className?: string }) {
+function CiteBadge({ n, className }: { n: number; className: string }) {
   return (
-    <svg viewBox="0 0 560 250" className={className} aria-hidden focusable="false">
-      {lanes.map((lane, i) => {
-        const y = 20 + i * 58;
-        return (
-          <g key={lane.name}>
-            <text x="0" y={y + 21} fill="#a1a1a6" fontSize="13" fontWeight="500">
-              {lane.name}
-            </text>
-            <rect x="80" y={y + 15} width="480" height="2" rx="1" fill="#fff" opacity="0.08" />
-            {lane.bursts.map(([start, w]) => (
-              <rect key={start} x={80 + start * 0.85} y={y} width={w * 0.85} height="32" rx="10" fill={lane.color} opacity="0.9" />
-            ))}
-          </g>
-        );
-      })}
-    </svg>
+    <span className={`flex h-5 w-5 flex-none items-center justify-center rounded-md text-[12px] font-semibold leading-none text-white ${className}`}>
+      {n}
+    </span>
+  );
+}
+
+/**
+ * A question, the course files it's answered from, and the cited answer.
+ * Sources stack in narrow tiles and sit side by side once the tile has room,
+ * so this keys off its container's width rather than the viewport's. The
+ * tighter `md:` rows keep it inside the fixed-height tile on tablets.
+ */
+export function CourseAssistantIllustration({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`@container self-start ${className}`}>
+      <div className="flex flex-col gap-3.5 @lg:gap-[18px]">
+        <p className="self-end rounded-[20px] rounded-br-md bg-accent px-[18px] py-[11px] text-[15px] font-medium leading-[22px] text-white @lg:text-[16px]">
+          What’s on the midterm?
+        </p>
+
+        <ul className="grid gap-2 @lg:grid-cols-3 @lg:gap-3">
+          {sources.map(({ name, detail, cite }) => (
+            <li
+              key={name}
+              className={`flex items-center gap-3 rounded-[14px] border-[1.5px] px-3.5 py-[11px] md:py-1.5 @lg:flex-col @lg:items-start @lg:py-3.5 ${
+                cite ? `bg-[#2c2c2e] ${cite.card}` : "border-dashed border-ash/50"
+              }`}
+            >
+              {cite ? (
+                <CiteBadge n={cite.n} className={cite.badge} />
+              ) : (
+                <span className="flex h-5 w-5 flex-none items-center justify-center text-ash">
+                  <LockIcon width={14} height={14} />
+                </span>
+              )}
+              <span className="flex flex-1 items-center justify-between gap-2 @lg:flex-col @lg:items-start @lg:gap-0.5">
+                <span className={`text-[15px] font-semibold leading-5 ${cite ? "text-cloud" : "text-ash"}`}>{name}</span>
+                <span className="whitespace-nowrap text-[13px] leading-[18px] text-ash">{detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="flex items-center gap-2 self-start rounded-[20px] rounded-bl-md bg-[#2c2c2e] px-[18px] py-[13px] text-[15px] leading-[22px] text-cloud @lg:text-[16px]">
+          Weeks 5–8, ending with threads.
+          {sources.map(({ cite }) => (cite ? <CiteBadge key={cite.n} n={cite.n} className={cite.badge} /> : null))}
+        </p>
+      </div>
+    </div>
   );
 }
