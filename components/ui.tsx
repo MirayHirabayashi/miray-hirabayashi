@@ -95,7 +95,7 @@ export function TileHeader({
   size = "large",
   as: Heading = "h2",
 }: {
-  eyebrow?: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
   actions?: ButtonSpec[];

@@ -5,10 +5,10 @@ import { TileHeader, type ButtonSpec, type Theme } from "@/components/ui";
 import {
   AndroidCrmIllustration,
   ChartIllustration,
+  CourseAssistantIllustration,
   DevicesIllustration,
   EventsIllustration,
   GlobeIllustration,
-  SchedulerIllustration,
   TerminalIllustration,
 } from "@/components/illustrations";
 
@@ -49,7 +49,7 @@ function Tile({
   bg: keyof typeof tileBg;
   theme?: Theme;
   size?: "large" | "small";
-  eyebrow?: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
   actions?: ButtonSpec[];
@@ -168,16 +168,20 @@ export default function Home() {
           bg="graphite"
           theme="dark"
           size="small"
-          eyebrow="CPRE 3080 · Teaching Assistant"
-          title="Making OS make sense."
-          subtitle="Helping 20+ students debug C, processes, threads, and memory."
+          eyebrow={
+            <>
+              <span className="normal-case">TrAC</span> · Research Assistant
+            </>
+          }
+          title="Ask your course anything."
+          subtitle="Developing a RAG-powered AI teaching assistant for Canvas."
           actions={[
-            { label: "About me", href: "/about" },
             { label: "Experience", href: "/resume" },
+            { label: "About me", href: "/about" },
           ]}
           className="pb-11 md:h-[600px] md:pb-0"
         >
-          <SchedulerIllustration className="w-[calc(100%-2.5rem)] max-w-[560px]" />
+          <CourseAssistantIllustration className="w-[calc(100%-2.5rem)] max-w-[560px]" />
         </Tile>
       </div>
 
